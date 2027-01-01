@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andy Hou | CS undergrad</title>
+<meta name="description" content="CS undergraduate working on neural systems research, quantitative problems and machine learning.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9f8;--ink:#14211d;--mute:#5a6a65;--line:#d8e0dd;--felt:#17684e;--red:#b4323c;--card:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101715;--ink:#e7eeeb;--mute:#9aaca5;--line:#293732;--felt:#67c7a2;--red:#f0808a;--card:#18221f;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Schibsted Grotesk",system-ui,sans-serif}
+.wrap{max-width:960px;margin:auto;padding:0 24px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--felt)}
+:focus-visible{outline:2px solid var(--felt);outline-offset:3px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;font-size:15px}
+nav div{display:flex;gap:20px}
+header{display:grid;grid-template-columns:1fr 260px;gap:48px;align-items:center;padding:80px 0}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.04;letter-spacing:-.035em;margin-bottom:20px}
+header p{max-width:52ch;color:var(--mute)}
+.photo{aspect-ratio:4/5;background:var(--line);border-radius:130px 130px 8px 8px;overflow:hidden;display:grid;place-items:center;color:var(--mute);font-size:14px;position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section{border-top:1px solid var(--line);padding:56px 0}
+h2{font-size:28px;letter-spacing:-.02em;margin-bottom:20px}
+h3{font-size:19px}
+.mute{color:var(--mute)}
+button{font:inherit;font-size:15px;background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--felt)}
+button.on{background:var(--felt);border-color:var(--felt);color:var(--bg)}
+.table{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.cards{display:flex;gap:8px;margin:4px 0 16px;min-height:72px}
+.pc{width:50px;height:72px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:20px;font-weight:700;background:var(--bg)}
+.pc.r{color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--felt)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+svg{width:100%;height:170px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.item{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+details summary{cursor:pointer;color:var(--felt);font-size:15px;margin-top:6px}
+.course{display:none;max-width:62ch}.course.show{display:block}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.shots .photo{aspect-ratio:4/3;border-radius:8px}
+footer{border-top:1px solid var(--line);padding:40px 0 56px}
+@media(max-width:700px){header{grid-template-columns:1fr;padding:48px 0}.photo{max-width:280px}.table,.item,.shots{grid-template-columns:1fr}.item{gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><strong>Andy Hou</strong><div><a href="#work">Experience</a><a href="#courses">Coursework</a><a href="#outside">Outside class</a><a href="#contact">Contact</a></div></nav>
+
+<header>
+  <div>
+    <h1>I like making good decisions with incomplete information.</h1>
+    <p>I’m a computer science undergrad at the University of Washington, interested in machine learning, probability and how neural systems compute. Away from the keyboard, you’ll find me at a poker table or on a bouldering wall.</p>
+  </div>
+  <div class="photo">Add images/me.jpg<img src="images/me.jpg" alt="Portrait of Andy Hou" onerror="this.remove()"></div>
+</header>
+
+<main>
+<section aria-labelledby="play">
+  <h2 id="play">What are your odds?</h2>
+  <p class="mute" style="margin-bottom:20px">You’re heads-up against one random hand, and both players stay to the river. Guess your chance of winning after the flop, then let a Monte Carlo simulation check you.</p>
+  <div class="table">
+    <div>
+      <div>Your hand</div><div class="cards" id="hand"></div>
+      <div>Flop</div><div class="cards" id="flop"></div>
+      <label for="guess">Your guess: <strong id="gv">50%</strong></label>
+      <input type="range" id="guess" min="0" max="100" value="50">
+      <div class="row"><button class="on" id="run">Run 20,000 hands</button><button id="deal">Deal again</button></div>
+    </div>
+    <div>
+      <div id="out" aria-live="polite">The estimate will settle here.</div>
+      <svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Win estimate converging as hands are simulated">
+        <line id="gl" x1="0" x2="300" y1="50" y2="50" stroke="var(--red)" stroke-dasharray="4" vector-effect="non-scaling-stroke"/>
+        <polyline id="plot" fill="none" stroke="var(--felt)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <p class="mute" style="font-size:14px">Dashed line is your guess. Solid line is the running estimate (ties count as half).</p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Research and experience</h2>
+  <div class="item"><h3>Neural Systems Lab</h3><div>Undergraduate research on [topic], advised by [advisor].<details><summary>What I’m working on</summary><p>[The question you’re studying, your role, methods and any results.]</p></details></div></div>
+  <div class="item"><h3>D. E. Shaw</h3><div>Vector program participant, including a visit to D. E. Shaw in New York, [dates].<details><summary>More detail</summary><p>[What you can share publicly about the program and what you learned.]</p></details></div></div>
+  <div class="item"><h3>Token Metrics</h3><div>Intern at a crypto analytics startup, [dates].<details><summary>What I built</summary><p>[The feature or model, your tools, and its impact.]</p></details></div></div>
+</section>
+
+<section id="courses">
+  <h2>Coursework</h2>
+  <div class="row" style="margin:0 0 20px"><button class="on" data-c="db" aria-pressed="true">Databases</button><button data-c="ml" aria-pressed="false">Machine learning</button><button data-c="pr" aria-pressed="false">Probability</button></div>
+  <div class="course show" id="db"><h3>[Course number] Databases</h3><p>Relational modeling, SQL, indexing and transactions. [Add a class project and link.]</p></div>
+  <div class="course" id="ml"><h3>[Course number] Machine Learning</h3><p>Supervised and unsupervised methods, optimization and model evaluation. [Add a class project and link.]</p></div>
+  <div class="course" id="pr"><h3>[Course number] Probability</h3><p>Random variables, conditional probability, expectation and limit theorems. [Add a favorite problem or project.]</p></div>
+</section>
+
+<section id="outside">
+  <h2>Outside class</h2>
+  <p>Poker is where I practice thinking in ranges and expected value. Bouldering is where I practice falling off the same problem until I find a better sequence. [Add your grade or favorite gym.]</p>
+  <div class="shots">
+    <div class="photo">Add images/climbing.jpg<img src="images/climbing.jpg" alt="Bouldering" onerror="this.remove()"></div>
+    <div class="photo">Add images/poker.jpg<img src="images/poker.jpg" alt="Playing poker" onerror="this.remove()"></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Say hello</h2>
+  <div class="row"><a href="mailto:you@example.com">Email</a><a href="https://github.com/yourname">GitHub</a><a href="https://linkedin.com/in/yourname">LinkedIn</a><a href="resume.pdf">Résumé</a></div>
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let deck,run=0;
+const face=c=>{const s=c/13|0;return `<div class="pc ${s==1||s==2?'r':''}">${'23456789TJQKA'[c%13]}${'♠♥♦♣'[s]}</div>`};
+function shuffle(a,k){for(let i=0;i<k;i++){const j=i+Math.random()*(a.length-i)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function straight(r){let m=0;r.forEach(x=>m|=1<<x);if(m&1<<14)m|=2;for(let h=14;h>=5;h--)if((m>>(h-4)&31)==31)return h;return 0}
+const val=(cat,l)=>[0,1,2,3,4].reduce((v,i)=>v*15+(l[i]||0),cat);
+function score(cards){
+  const n=Array(15).fill(0),suits=[[],[],[],[]];
+  for(const c of cards){const r=c%13+2;n[r]++;suits[c/13|0].push(r)}
+  const all=cards.map(c=>c%13+2),f=suits.find(s=>s.length>=5),st=straight(all);
+  const g=[...new Set(all)].sort((a,b)=>n[b]-n[a]||b-a),[a,b]=g;
+  if(f&&straight(f))return val(8,[straight(f)]);
+  if(n[a]==4)return val(7,[a,Math.max(...g.slice(1))]);
+  if(n[a]==3&&n[b]>=2)return val(6,[a,b]);
+  if(f)return val(5,f.sort((x,y)=>y-x));
+  if(st)return val(4,[st]);
+  if(n[a]==3)return val(3,g);
+  if(n[b]==2)return val(2,[a,b,Math.max(...g.slice(2))]);
+  return val(n[a]==2?1:0,g);
+}
+function reset(){$('plot').setAttribute('points','');$('out').textContent='The estimate will settle here.'}
+function deal(){
+  run++;deck=shuffle([...Array(52).keys()],5);
+  $('hand').innerHTML=deck.slice(0,2).map(face).join('');
+  $('flop').innerHTML=deck.slice(2,5).map(face).join('');
+  reset();
+}
+function simulate(){
+  const id=++run,mine=deck.slice(0,2),flop=deck.slice(2,5),rest=deck.slice(5),pts=[];
+  let n=0,w=0;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  (function step(){
+    if(id!=run)return;
+    for(let i=0;i<200;i++){
+      shuffle(rest,4);
+      const board=[...flop,rest[2],rest[3]],me=score([...mine,...board]),them=score([rest[0],rest[1],...board]);
+      w+=me>them?1:me==them?.5:0;n++;
+    }
+    const p=100*w/n;pts.push(`${n/20000*300},${100-p}`);
+    $('plot').setAttribute('points',pts.join(' '));
+    if(n<20000){calm?step():requestAnimationFrame(step)}
+    else $('out').innerHTML=`<strong>${p.toFixed(1)}% to win.</strong> Your guess was off by ${Math.abs(p-$('guess').value).toFixed(1)} points.`;
+    if(n<20000)$('out').textContent=`${p.toFixed(1)}% after ${n.toLocaleString()} hands`;
+  })();
+}
+$('guess').oninput=e=>{$('gv').textContent=e.target.value+'%';$('gl').setAttribute('y1',100-e.target.value);$('gl').setAttribute('y2',100-e.target.value)};
+$('run').onclick=simulate;$('deal').onclick=deal;
+document.querySelectorAll('[data-c]').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('[data-c]').forEach(x=>{x.classList.toggle('on',x==btn);x.setAttribute('aria-pressed',x==btn)});
+  document.querySelectorAll('.course').forEach(x=>x.classList.toggle('show',x.id==btn.dataset.c));
+});
+deal();
+</script>
+</body>
+</html>
